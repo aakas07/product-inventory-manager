@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: inventory_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build: .
+    container_name: inventory_api
+    ports:
+      - "8000:8000"
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DB_NAME: inventory_db
+      JWT_SECRET: change-this-secret-in-production
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data:
